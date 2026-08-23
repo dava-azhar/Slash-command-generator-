@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ Slash Command Generator — Powerful AI Prompts</title>
+  <meta name="description" content="Generator slash command AI modern otomatis berdasarkan kategori, kebutuhan, style, dan parameter.">
+  
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Background Glow & Grid -->
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Navigation / Header -->
+    <header class="app-header" id="app-header">
+      <div class="brand-group">
+        <div class="logo-badge" id="logo-badge">
+          <span class="logo-icon">⚡</span>
+        </div>
+        <div class="brand-text">
+          <div class="title-row">
+            <h1 class="app-title">SLASH COMMAND GENERATOR</h1>
+            <span class="version-badge">v1.0</span>
+            <span class="author-badge-header">by HarrisDev Official</span>
+          </div>
+          <p class="app-tagline">Create powerful, precise AI commands with structured prompt engine • Dibuat oleh <strong>HarrisDev Official</strong></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-library-modal" class="btn-ghost" title="Buka Library Command" aria-label="Lihat Semua Command">
+          <span class="btn-icon">📚</span>
+          <span class="btn-text">Library</span>
+        </button>
+        <button id="btn-add-command-modal" class="btn-ghost" title="Tambah Command Kustom" aria-label="Tambah Command Baru">
+          <span class="btn-icon">➕</span>
+          <span class="btn-text">Custom Command</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon-only" title="Ganti Tema (Dark/Light)" aria-label="Ganti Tema">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="main-layout" id="main-layout">
+      
+      <!-- Left Column: Generator Form -->
+      <section class="generator-card card-glow" id="generator-card" aria-labelledby="generator-heading">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <span class="section-indicator">01</span>
+            <h2 id="generator-heading" class="card-title">Configuration & Prompt Engine</h2>
+          </div>
+          <button id="btn-random-example" class="btn-pill-action" title="Gunakan Contoh Acak" aria-label="Random Example">
+            <span>🎲 Random Example</span>
+          </button>
+        </div>
+
+        <form id="command-form" class="generator-form" onsubmit="return false;">
+          
+          <!-- Category & Command Row -->
+          <div class="form-row-grid">
+            
+            <!-- 1. Category -->
+            <div class="form-group">
+              <label for="category-select" class="form-label">
+                <span class="label-icon">📂</span>
+                <span class="label-text">Category</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="category-select" class="custom-select" aria-label="Pilih Kategori">
+                  <!-- Injected via JavaScript -->
+                </select>
+                <span class="select-arrow" aria-hidden="true">▼</span>
+              </div>
+            </div>
+
+            <!-- 2. Slash Command -->
+            <div class="form-group">
+              <label for="command-select" class="form-label">
+                <span class="label-icon">⚡</span>
+                <span class="label-text">Slash Command</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="command-select" class="custom-select command-highlight-select" aria-label="Pilih Slash Command">
+                  <!-- Injected via JavaScript -->
+                </select>
+                <span class="select-arrow" aria-hidden="true">▼</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Command Search & Filter Tag Bar -->
+          <div class="quick-filter-container">
+            <div class="search-input-wrapper">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="text" id="command-search" class="search-input" placeholder="Cari command (cth: future, photo, code)..." aria-label="Cari Command">
+              <button type="button" id="btn-clear-search" class="btn-clear-search hidden" title="Hapus pencarian" aria-label="Hapus Pencarian">✕</button>
+            </div>
+            <div id="quick-command-chips" class="quick-chips-list" aria-label="Pilihan Cepat Command">
+              <!-- Chips injected by JS -->
+            </div>
+          </div>
+
+          <!-- 3. User Request Field -->
+          <div class="form-group">
+            <div class="label-with-meta">
+              <label for="user-request" class="form-label">
+                <span class="label-icon">✍️</span>
+                <span class="label-text">Your Request / Kebutuhan Utama</span>
+              </label>
+              <span id="char-counter" class="char-count">0 chars</span>
+            </div>
+            <div class="textarea-wrapper">
+              <textarea 
+                id="user-request" 
+                class="custom-textarea" 
+                rows="3" 
+                placeholder="Contoh: mobil listrik futuristik Indonesia dengan baterai solid-state dan bodi aerodinamis..."
+                aria-label="Kebutuhan atau deskripsi permintaan"></textarea>
+            </div>
+            <div class="quick-suggestions-row">
+              <span class="suggestion-tag-label">Inspirasi Cepat:</span>
+              <div id="quick-suggestion-chips" class="suggestion-chips-wrapper">
+                <!-- Suggested request prompts injected by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Style & Output Detail Row -->
+          <div class="form-row-grid">
+            
+            <!-- 4. Style Selector -->
+            <div class="form-group">
+              <label for="style-select" class="form-label">
+                <span class="label-icon">🎨</span>
+                <span class="label-text">Style & Aesthetic</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="style-select" class="custom-select" aria-label="Pilih Style">
+                  <option value="Basic">Basic</option>
+                  <option value="Modern" selected>Modern</option>
+                  <option value="Premium">Premium</option>
+                  <option value="Professional">Professional</option>
+                  <option value="Futuristic">Futuristic</option>
+                  <option value="Luxury">Luxury</option>
+                  <option value="Cinematic">Cinematic</option>
+                  <option value="Photorealistic">Photorealistic</option>
+                  <option value="Minimalist">Minimalist</option>
+                </select>
+                <span class="select-arrow" aria-hidden="true">▼</span>
+              </div>
+            </div>
+
+            <!-- 5. Output Detail Level -->
+            <div class="form-group">
+              <label for="detail-select" class="form-label">
+                <span class="label-icon">📊</span>
+                <span class="label-text">Output Detail Level</span>
+              </label>
+              <div class="select-wrapper">
+                <select id="detail-select" class="custom-select" aria-label="Pilih Detail Output">
+                  <option value="Simple">Simple</option>
+                  <option value="Detailed" selected>Detailed</option>
+                  <option value="Pro">Pro</option>
+                  <option value="Ultra">Ultra</option>
+                </select>
+                <span class="select-arrow" aria-hidden="true">▼</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Advanced Parameters (Aspect Ratio, Mood, Engine) Accordion Toggle -->
+          <div class="advanced-settings-accordion">
+            <button type="button" id="btn-toggle-advanced" class="btn-toggle-accordion" aria-expanded="false">
+              <span class="toggle-text">⚙️ Parameter Tambahan (Opsional: Aspek Rasio, Pencahayaan, Engine)</span>
+              <span class="accordion-arrow" id="accordion-arrow">▸</span>
+            </button>
+            
+            <div id="advanced-settings-body" class="accordion-body hidden">
+              <div class="form-row-grid">
+                <div class="form-group">
+                  <label for="param-aspect-ratio" class="form-label-sub">Aspect Ratio / Format</label>
+                  <select id="param-aspect-ratio" class="custom-select-sub">
+                    <option value="">Default (Auto)</option>
+                    <option value="--ar 16:9">Widescreen (--ar 16:9)</option>
+                    <option value="--ar 9:16">Portrait / Story (--ar 9:16)</option>
+                    <option value="--ar 1:1">Square (--ar 1:1)</option>
+                    <option value="--ar 4:5">Instagram Feed (--ar 4:5)</option>
+                    <option value="--ar 21:9">Ultrawide (--ar 21:9)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="param-lighting" class="form-label-sub">Lighting / Mood</label>
+                  <select id="param-lighting" class="custom-select-sub">
+                    <option value="">Default Lighting</option>
+                    <option value="cinematic volumetric lighting">Cinematic Volumetric</option>
+                    <option value="soft studio rim lighting">Soft Studio Rim</option>
+                    <option value="golden hour natural lighting">Golden Hour Sunlight</option>
+                    <option value="cyberpunk neon glowing accents">Cyberpunk Neon Glow</option>
+                    <option value="clean bright minimalist softbox">Clean Softbox Diffused</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div class="generator-actions-row">
+            <button type="button" id="btn-generate" class="btn-primary" aria-label="Generate AI Command">
+              <span class="btn-icon">⚡</span>
+              <span class="btn-label">GENERATE COMMAND</span>
+            </button>
+
+            <button type="button" id="btn-improve" class="btn-secondary" aria-label="Improve & Enrich Command" title="Perkaya command dengan parameter cerdas">
+              <span class="btn-icon">✨</span>
+              <span class="btn-label">Improve Command</span>
+            </button>
+
+            <button type="button" id="btn-clear" class="btn-outline-danger" aria-label="Clear All Inputs" title="Bersihkan input">
+              <span class="btn-icon">🗑️</span>
+              <span class="btn-label">Clear</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Right Column: Output & Management Side -->
+      <div class="output-and-panels-column">
+        
+        <!-- Output Card -->
+        <section class="output-card card-glow" id="output-card" aria-labelledby="output-heading">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <span class="section-indicator">02</span>
+              <h2 id="output-heading" class="card-title">Generated Slash Command</h2>
+            </div>
+            <div class="output-meta-status" id="output-meta-status">
+              <span class="status-dot"></span>
+              <span id="status-text">Ready to generate</span>
+            </div>
+          </div>
+
+          <!-- Command Display Box -->
+          <div class="command-display-container">
+            <div class="code-box-header">
+              <div class="mac-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="command-badge-tag" id="current-cmd-badge">/command</span>
+            </div>
+
+            <div class="command-code-wrapper">
+              <pre class="command-pre"><code id="generated-output-text" class="command-code-text">/foodphoto premium foto makanan nasi goreng, professional food photography, 8k resolution, crisp studio lighting</code></pre>
+            </div>
+
+            <!-- Command Breakdown Summary -->
+            <div class="command-breakdown" id="command-breakdown">
+              <span class="breakdown-item" id="bd-category">Category: Photography</span>
+              <span class="breakdown-item" id="bd-style">Style: Modern</span>
+              <span class="breakdown-item" id="bd-detail">Detail: Detailed</span>
+              <span class="breakdown-item" id="bd-words">Words: 12</span>
+            </div>
+          </div>
+
+          <!-- Output Action Bar -->
+          <div class="output-actions-grid">
+            <button type="button" id="btn-copy-command" class="btn-copy-primary" aria-label="Copy Command ke Clipboard">
+              <span class="btn-icon" id="copy-icon">📋</span>
+              <span class="btn-label" id="copy-btn-text">Copy Command</span>
+            </button>
+
+            <button type="button" id="btn-favorite-toggle" class="btn-secondary-action" aria-label="Simpan ke Favorit" title="Simpan ke Favorit">
+              <span class="btn-icon" id="fav-icon">⭐</span>
+              <span class="btn-label" id="fav-text">Favorite</span>
+            </button>
+
+            <button type="button" id="btn-quick-improve-output" class="btn-secondary-action" aria-label="Tingkatkan Kualitas Command" title="Tingkatkan Prompt">
+              <span class="btn-icon">✨</span>
+              <span class="btn-label">Enhance</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Tabs Section: Favorites, History, & Quick Info -->
+        <section class="panels-card" id="panels-card">
+          <div class="tabs-header" role="tablist">
+            <button type="button" class="tab-btn active" id="tab-btn-history" role="tab" aria-selected="true" aria-controls="tab-content-history">
+              <span>🕘 History</span>
+              <span class="tab-count-badge" id="history-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-btn-favorites" role="tab" aria-selected="false" aria-controls="tab-content-favorites">
+              <span>❤️ Favorites</span>
+              <span class="tab-count-badge" id="favorites-count">0</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-btn-info" role="tab" aria-selected="false" aria-controls="tab-content-info">
+              <span>💡 Tips & Cheat Sheet</span>
+            </button>
+          </div>
+
+          <div class="tab-body">
+            
+            <!-- History Tab Content -->
+            <div id="tab-content-history" class="tab-pane active" role="tabpanel" aria-labelledby="tab-btn-history">
+              <div class="pane-header-actions">
+                <span class="pane-subtitle">Riwayat command yang pernah dibuat</span>
+                <button type="button" id="btn-clear-history" class="btn-text-danger" title="Hapus seluruh riwayat">Clear History</button>
+              </div>
+              <ul id="history-list" class="items-list" aria-label="Riwayat Command">
+                <!-- History items injected by JS -->
+              </ul>
+              <div id="history-empty" class="empty-state">
+                <span class="empty-icon">🕘</span>
+                <p>Belum ada riwayat. Buat command pertamamu sekarang!</p>
+              </div>
+            </div>
+
+            <!-- Favorites Tab Content -->
+            <div id="tab-content-favorites" class="tab-pane hidden" role="tabpanel" aria-labelledby="tab-btn-favorites">
+              <div class="pane-header-actions">
+                <span class="pane-subtitle">Command favorit tersimpan di browser</span>
+                <button type="button" id="btn-clear-favorites" class="btn-text-danger" title="Hapus semua favorit">Clear Favorites</button>
+              </div>
+              <ul id="favorites-list" class="items-list" aria-label="Daftar Favorit">
+                <!-- Favorite items injected by JS -->
+              </ul>
+              <div id="favorites-empty" class="empty-state">
+                <span class="empty-icon">⭐</span>
+                <p>Belum ada favorit. Klik tombol bintang pada command untuk menyimpannya.</p>
+              </div>
+            </div>
+
+            <!-- Tips Tab Content -->
+            <div id="tab-content-info" class="tab-pane hidden" role="tabpanel" aria-labelledby="tab-btn-info">
+              <div class="tips-container">
+                <div class="tip-card">
+                  <span class="tip-badge">FORMAT</span>
+                  <h4>Struktur Command AI yang Baik</h4>
+                  <p class="code-inline">/command [subjek utama] + [deskripsi detail] + [style] + [spesifikasi teknis]</p>
+                </div>
+                <div class="tip-card">
+                  <span class="tip-badge">SHORTCUT</span>
+                  <h4>Keyboard Navigation</h4>
+                  <ul class="tip-keys-list">
+                    <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> : Generate Command</li>
+                    <li><kbd>Alt</kbd> + <kbd>I</kbd> : Improve Command</li>
+                    <li><kbd>Alt</kbd> + <kbd>C</kbd> : Copy Output</li>
+                    <li><kbd>Alt</kbd> + <kbd>R</kbd> : Random Example</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <p>⚡ <strong>Slash Command Generator</strong> — Dibuat oleh <strong>HarrisDev Official</strong> | Built with Pure HTML5, CSS3, & Vanilla JavaScript ES6+</p>
+      </div>
+      <div class="footer-right">
+        <span class="author-credit-tag">🚀 HarrisDev Official</span>
+        <span class="status-indicator-live">● Engine Active</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal: Custom Command Builder -->
+  <div id="modal-custom-command" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">➕</span>
+          <h3 id="custom-modal-title" class="modal-title">Tambah Custom Slash Command</h3>
+        </div>
+        <button type="button" id="btn-close-custom-modal" class="btn-close-modal" aria-label="Tutup Modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Perluas generator dengan menambahkan slash command kustom buatanmu sendiri ke runtime lokal.</p>
+        
+        <form id="custom-command-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="custom-cmd-name" class="form-label">Nama Command (diawali slash)</label>
+            <input type="text" id="custom-cmd-name" class="custom-input" placeholder="contoh: /architect atau /gamemodel" required>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-cmd-category" class="form-label">Kategori</label>
+            <input type="text" id="custom-cmd-category" class="custom-input" placeholder="contoh: Architecture atau 3D Gaming" required>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-cmd-desc" class="form-label">Deskripsi Singkat</label>
+            <input type="text" id="custom-cmd-desc" class="custom-input" placeholder="contoh: Generate desain arsitektur modern...">
+          </div>
+
+          <div class="form-group">
+            <label for="custom-cmd-template" class="form-label">Format Template (Gunakan placeholder {request}, {style}, {detail})</label>
+            <textarea id="custom-cmd-template" class="custom-textarea" rows="2" placeholder="/{cmd} {request}, {style} style, architectural rendering, high detail" required></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="btn-cancel-custom-cmd" class="btn-secondary">Batal</button>
+            <button type="button" id="btn-save-custom-cmd" class="btn-primary">Simpan Command</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Command Library / Cheat Sheet -->
+  <div id="modal-library" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="library-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">📚</span>
+          <h3 id="library-modal-title" class="modal-title">Slash Command Library & Cheat Sheet</h3>
+        </div>
+        <button type="button" id="btn-close-library-modal" class="btn-close-modal" aria-label="Tutup Modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="library-search-bar">
+          <input type="text" id="library-search-input" class="search-input" placeholder="Cari dalam library...">
+        </div>
+        <div id="library-grid" class="library-grid">
+          <!-- Library cards injected by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="/script.js"></script>
+</body>
+</html>

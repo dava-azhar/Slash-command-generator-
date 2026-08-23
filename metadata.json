@@ -1,0 +1,6 @@
+{
+  "name": "Slash Command Generator",
+  "description": "Modern & Futuristic AI Slash Command Generator for crafting powerful AI prompts with templates, styles, and categories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
